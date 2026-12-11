@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024954-4B9C-StrictlyFlattenedFubiniRunDistribution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A Fubini ranking on $n$ indexed competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each occupied rank satisfies $r_i=1+\\#\\{p:r_p<r_i\\}$. A run is a maximal contiguous strictly increasing block. Equal adjacent ranks start a new run. The ranking is strictly flattened if the run leaders are strictly increasing from left to right. Let $s(n,k)$ be the number of these rankings with exactly $k$ runs.\n\nSection 4.1 of the source asks for formulas for the entire run distribution. The later manuscript Run polynomials of strictly flattened Fubini rankings gives a coefficient formula. For each integer $j\\geq0$, define\n$$P_j(x,u)=\\prod_{i=1}^{j}\\left(1+x\\left[1+u\\left((1+x)^i-1\\right)\\right]\\right),\\qquad P_0(x,u)=1.$$\n\nProve that for every pair of integers $n,k\\geq1$,\n$$s(n,k)=[x^{n-1}u^{k-1}]\\sum_{r=0}^{n-1}\\sum_{j=0}^{r}(-1)^{r-j}\\binom{r}{j}P_j(x,u).$$\nHere $[x^a u^b]$ means the coefficient of the indicated monomial in a bivariate polynomial. The outer sum ranges over the possible numbers of occupied ranks after the first.",
+          "title": "Run distribution of strictly flattened Fubini rankings",
+          "value": "An explicit finite coefficient formula enumerates all positive lengths and run counts of strictly flattened Fubini rankings, including every entry of Table 2. Formalizing it establishes the correspondence of competition rankings, flattened runs, and the occupied-rank binomial inversion."
+        },
+        "zh": {
+          "statement": "设有 $n$ 名按位置编号的参赛者。Fubini 排名是一个元组 $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$，其中每个名次满足 $r_i=1+\\#\\{p:r_p<r_i\\}$，允许并列。将极大的连续严格递增子段称为一个游程。相邻名次相等时开始新的游程。若各游程的首项从左到右严格递增，则该排名称为严格扁平的。记 $s(n,k)$ 为恰含 $k$ 个游程的严格扁平 Fubini 排名的个数。\n\n原论文第 4.1 节要求给出完整游程分布的一般公式。后续手稿《Run polynomials of strictly flattened Fubini rankings》给出了一个系数公式。对每个整数 $j\\geq0$，定义\n$$P_j(x,u)=\\prod_{i=1}^{j}\\left(1+x\\left[1+u\\left((1+x)^i-1\\right)\\right]\\right),\\qquad P_0(x,u)=1.$$\n\n证明对任意整数 $n,k\\geq1$ 均有\n$$s(n,k)=[x^{n-1}u^{k-1}]\\sum_{r=0}^{n-1}\\sum_{j=0}^{r}(-1)^{r-j}\\binom{r}{j}P_j(x,u).$$\n其中 $[x^a u^b]$ 表示二元多项式中指定单项式的系数。外层求和遍历首个名次之外实际出现的不同名次数。",
+          "title": "严格扁平 Fubini 排名的游程分布",
+          "value": "显式的有限系数公式枚举所有正长度与正游程数的严格扁平 Fubini 排名，涵盖表 2 的每一项。形式化该公式将建立竞赛排名、扁平游程及按实际名次个数进行的二项反演之间的对应关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenny Barrese",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Anthony Simpson"
+        ],
+        "locator": "Enumerating flat Fubini rankings, Section 4.1, pp. 18–19, Table 2 and the final paragraph of the accepted manuscript. First posed in the 2025 preprint, Section 4.1, p. 14.",
+        "path": "README.md",
+        "prior_credit": "The fixed Trureturing dossier attributes the complete enumeration to the unsigned manuscript Run polynomials of strictly flattened Fubini rankings posted under the GitHub account xieboyan1 on 26 November 2026. Its finite-alphabet product and binomial inversion provide the coefficient formula. The dossier reproduces the written derivation and describes partial Lean developments.",
+        "revision": "211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
+        "sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7"
+      },
+      "state": "preparing",
+      "target_digest": "33e7e4fbca6d796f928382494be67c785484fe230b8194d965b37de157a961e2"
+    }
+  }
 }
