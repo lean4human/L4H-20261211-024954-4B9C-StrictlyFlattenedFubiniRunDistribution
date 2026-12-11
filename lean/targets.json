@@ -24,6 +24,30 @@
           "value": "显式的有限系数公式枚举所有正长度与正游程数的严格扁平 Fubini 排名，涵盖表 2 的每一项。形式化该公式将建立竞赛排名、扁平游程及按实际名次个数进行的二项反演之间的对应关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The first position always begins a run. The empty product is one, the singleton case is covered, and impossible positive run counts must have zero coefficients.",
+        "correspondence": {
+          "conclusion": "The full ranking count equals the integer coefficient obtained from the stated finite-alphabet product and alternating binomial inversion.",
+          "correspondence": "The two finite types encode indexed competitors and zero-based ranks. Run leaders give the run count. The two polynomial layers encode the length and run degrees in the stated order.",
+          "definitions": "Each one-based competition rank is one plus the number of smaller entries. Strict ascent runs are maximal contiguous blocks, and their leaders must strictly increase.",
+          "hypotheses": "The number of competitors and the prescribed number of runs are positive. Tied ranks may occur and a tie across adjacent positions creates a new run.",
+          "reviewer": "site-review-K8LSVnurxMdkGE03Iiu5v6p5RuwraleUckTm8kWwURk",
+          "scope": "The target covers all positive cells of Table 2 and the entire positive domain beyond it. The later manuscript supplies the specific identity answering the general original question.",
+          "source_statement": "The final paragraph of Section 4.1 asks for formulas for the whole distribution over positive lengths and run counts, with Table 2 showing initial entries."
+        },
+        "dependencies": "The target imports Mathlib for finite functions, finite cardinalities, binomial coefficients and polynomial operations. The written identity is credited to the pinned November 26 manuscript.",
+        "domains": "Natural numbers encode the positive length and run count, finite functions encode rankings, and nested polynomials have integer coefficients.",
+        "evidence": {
+          "audit_sha256": "1c3888f320617b29beda5d1e495772492bc0aee1c20dd73650319f05ee18e86f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b01116be397cd96ef4834c59209312856f3f77493f7098387fda29fa12b113d"
+        },
+        "nonvacuity": "A singleton ranking realizes one run, and the valid ranking one, two, two realizes two runs. Both fall under the quantified equality.",
+        "preparer": "site-publication-211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
+        "reviewer": "site-review-K8LSVnurxMdkGE03Iiu5v6p5RuwraleUckTm8kWwURk",
+        "source_sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7",
+        "target_digest": "33e7e4fbca6d796f928382494be67c785484fe230b8194d965b37de157a961e2"
+      },
       "source": {
         "authors": [
           "Kenny Barrese",
@@ -37,7 +61,7 @@
         "revision": "211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
         "sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33e7e4fbca6d796f928382494be67c785484fe230b8194d965b37de157a961e2"
     }
   }
