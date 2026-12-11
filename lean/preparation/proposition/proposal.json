@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Fubini ranking on $n$ indexed competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each occupied rank satisfies $r_i=1+\\#\\{p:r_p<r_i\\}$.",
+      "id": "competition-ranking",
+      "lean_fragment": "def strictFubiniIsRanking {n : ℕ} (ranking : Fin n → Fin n) : Prop :=\n  ∀ i : Fin n,\n    (ranking i).val = (Finset.univ.filter fun p : Fin n => ranking p < ranking i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run is a maximal contiguous strictly increasing block. Equal adjacent ranks start a new run.",
+      "id": "strict-run-boundary",
+      "lean_fragment": "def strictFubiniIsRunLeader {n : ℕ} (ranking : Fin n → Fin n) (i : Fin n) : Prop :=\n  ∀ p : Fin n, p.val + 1 = i.val → ranking i ≤ ranking p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ranking is strictly flattened if the run leaders are strictly increasing from left to right. Let $s(n,k)$ be the number of these rankings with exactly $k$ runs.",
+      "id": "strict-flattening-count",
+      "lean_fragment": "noncomputable def strictFubiniRunCount (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun ranking : Fin n → Fin n =>\n    strictFubiniIsRanking ranking ∧\n    (∀ i j : Fin n, i < j →\n      strictFubiniIsRunLeader ranking i → strictFubiniIsRunLeader ranking j →\n      ranking i < ranking j) ∧\n    (Finset.univ.filter (strictFubiniIsRunLeader ranking)).card = k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 4.1 of the source asks for formulas for the entire run distribution. The later manuscript Run polynomials of strictly flattened Fubini rankings gives a coefficient formula. For each integer $j\\geq0$, define\n$$P_j(x,u)=\\prod_{i=1}^{j}\\left(1+x\\left[1+u\\left((1+x)^i-1\\right)\\right]\\right),\\qquad P_0(x,u)=1.$$",
+      "id": "finite-alphabet-product",
+      "lean_fragment": "noncomputable def strictFubiniRankPoly (j : ℕ) : Polynomial (Polynomial ℤ) :=\n  Finset.prod (Finset.range j) (fun i =>\n    1 + Polynomial.X *\n      (1 + Polynomial.C (Polynomial.X : Polynomial ℤ) *\n        ((1 + Polynomial.X) ^ (i + 1) - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of integers $n,k\\geq1$,\n$$s(n,k)=[x^{n-1}u^{k-1}]\\sum_{r=0}^{n-1}\\sum_{j=0}^{r}(-1)^{r-j}\\binom{r}{j}P_j(x,u).$$\nHere $[x^a u^b]$ means the coefficient of the indicated monomial in a bivariate polynomial. The outer sum ranges over the possible numbers of occupied ranks after the first.",
+      "id": "full-distribution-equality",
+      "lean_fragment": "noncomputable def strictFubiniRunFormula (n k : ℕ) : ℤ :=\n  Finset.sum (Finset.range n) (fun r =>\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (-1 : ℤ) ^ (r - j) * (Nat.choose r j : ℤ) *\n        ((strictFubiniRankPoly j).coeff (n - 1)).coeff (k - 1)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    (strictFubiniRunCount n k : ℤ) = strictFubiniRunFormula n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domain is all positive integers $n,k$, with zero counts for impossible run counts. The product for $j=0$ is empty and equals $1$. Arithmetic in the alternating sum is over the integers. Lean uses zero-based positions and ranks, represented as functions from Fin n to Fin n. The first position is a run leader and any later position is a run leader exactly when its preceding entry is weakly greater. The two polynomial layers have outer variable $x$ and inner variable $u$, so coefficient extraction is performed first in $x$ and then in $u$.",
+      "id": "domain-and-coefficient-order",
+      "lean_fragment": "noncomputable def strictFubiniRankPoly (j : ℕ) : Polynomial (Polynomial ℤ) :=\n  Finset.prod (Finset.range j) (fun i =>\n    1 + Polynomial.X *\n      (1 + Polynomial.C (Polynomial.X : Polynomial ℤ) *\n        ((1 + Polynomial.X) ^ (i + 1) - 1)))\n\nnoncomputable def strictFubiniRunFormula (n k : ℕ) : ℤ :=\n  Finset.sum (Finset.range n) (fun r =>\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (-1 : ℤ) ^ (r - j) * (Nat.choose r j : ℤ) *\n        ((strictFubiniRankPoly j).coeff (n - 1)).coeff (k - 1)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    (strictFubiniRunCount n k : ℤ) = strictFubiniRunFormula n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
+  "reading": {
+    "en": {
+      "contribution": "The target states an integer coefficient formula for the complete run distribution. It makes the competition ranking convention and the treatment of ties explicit.",
+      "credit": "Kenny Barrese, Jennifer Elder, Pamela E. Harris, and Anthony Simpson posed the question. The unsigned manuscript Run polynomials of strictly flattened Fubini rankings, posted by the GitHub account xieboyan1 on November 26, 2026, gives the written enumeration.",
+      "motivation": "Table 2 records the first rows of the strict run distribution. The authors ask for a formula counting rankings for every positive length and run count.",
+      "statement": "A Fubini ranking on $n$ indexed competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each occupied rank satisfies $r_i=1+\\#\\{p:r_p<r_i\\}$. A run is a maximal contiguous strictly increasing block. Equal adjacent ranks start a new run. The ranking is strictly flattened if the run leaders are strictly increasing from left to right. Let $s(n,k)$ be the number of these rankings with exactly $k$ runs.\n\nSection 4.1 of the source asks for formulas for the entire run distribution. The later manuscript Run polynomials of strictly flattened Fubini rankings gives a coefficient formula. For each integer $j\\geq0$, define\n$$P_j(x,u)=\\prod_{i=1}^{j}\\left(1+x\\left[1+u\\left((1+x)^i-1\\right)\\right]\\right),\\qquad P_0(x,u)=1.$$\n\nProve that for every pair of integers $n,k\\geq1$,\n$$s(n,k)=[x^{n-1}u^{k-1}]\\sum_{r=0}^{n-1}\\sum_{j=0}^{r}(-1)^{r-j}\\binom{r}{j}P_j(x,u).$$\nHere $[x^a u^b]$ means the coefficient of the indicated monomial in a bivariate polynomial. The outer sum ranges over the possible numbers of occupied ranks after the first.",
+      "title": "Run distribution of strictly flattened Fubini rankings"
+    },
+    "zh": {
+      "contribution": "冻结目标以整数系数公式表述完整的游程分布，并明确竞赛排名规则及相邻名次并列时的游程划分。",
+      "credit": "Kenny Barrese、Jennifer Elder、Pamela E. Harris 和 Anthony Simpson 提出原问题。GitHub 账户 xieboyan1 于 2026 年 11 月 26 日发布的无署名手稿《Run polynomials of strictly flattened Fubini rankings》给出了完整书面枚举。",
+      "motivation": "表 2 列出了严格扁平 Fubini 排名的前几行游程分布。原作者提出对任意正长度和正游程数给出一般计数公式。",
+      "statement": "设有 $n$ 名按位置编号的参赛者。Fubini 排名是一个元组 $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$，其中每个名次满足 $r_i=1+\\#\\{p:r_p<r_i\\}$，允许并列。将极大的连续严格递增子段称为一个游程。相邻名次相等时开始新的游程。若各游程的首项从左到右严格递增，则该排名称为严格扁平的。记 $s(n,k)$ 为恰含 $k$ 个游程的严格扁平 Fubini 排名的个数。\n\n原论文第 4.1 节要求给出完整游程分布的一般公式。后续手稿《Run polynomials of strictly flattened Fubini rankings》给出了一个系数公式。对每个整数 $j\\geq0$，定义\n$$P_j(x,u)=\\prod_{i=1}^{j}\\left(1+x\\left[1+u\\left((1+x)^i-1\\right)\\right]\\right),\\qquad P_0(x,u)=1.$$\n\n证明对任意整数 $n,k\\geq1$ 均有\n$$s(n,k)=[x^{n-1}u^{k-1}]\\sum_{r=0}^{n-1}\\sum_{j=0}^{r}(-1)^{r-j}\\binom{r}{j}P_j(x,u).$$\n其中 $[x^a u^b]$ 表示二元多项式中指定单项式的系数。外层求和遍历首个名次之外实际出现的不同名次数。",
+      "title": "严格扁平 Fubini 排名的游程分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024954-4B9C-StrictlyFlattenedFubiniRunDistribution",
+  "review_scope": {
+    "boundary_cases": "The first position always begins a run. The empty product is one, the singleton case is covered, and impossible positive run counts must have zero coefficients.",
+    "correspondence": {
+      "conclusion": "The full ranking count equals the integer coefficient obtained from the stated finite-alphabet product and alternating binomial inversion.",
+      "correspondence": "The two finite types encode indexed competitors and zero-based ranks. Run leaders give the run count. The two polynomial layers encode the length and run degrees in the stated order.",
+      "definitions": "Each one-based competition rank is one plus the number of smaller entries. Strict ascent runs are maximal contiguous blocks, and their leaders must strictly increase.",
+      "hypotheses": "The number of competitors and the prescribed number of runs are positive. Tied ranks may occur and a tie across adjacent positions creates a new run.",
+      "reviewer": "site-review-K8LSVnurxMdkGE03Iiu5v6p5RuwraleUckTm8kWwURk",
+      "scope": "The target covers all positive cells of Table 2 and the entire positive domain beyond it. The later manuscript supplies the specific identity answering the general original question.",
+      "source_statement": "The final paragraph of Section 4.1 asks for formulas for the whole distribution over positive lengths and run counts, with Table 2 showing initial entries."
+    },
+    "dependencies": "The target imports Mathlib for finite functions, finite cardinalities, binomial coefficients and polynomial operations. The written identity is credited to the pinned November 26 manuscript.",
+    "domains": "Natural numbers encode the positive length and run count, finite functions encode rankings, and nested polynomials have integer coefficients.",
+    "nonvacuity": "A singleton ranking realizes one run, and the valid ranking one, two, two realizes two runs. Both fall under the quantified equality.",
+    "preparer": "site-publication-211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
+    "reviewer": "site-review-K8LSVnurxMdkGE03Iiu5v6p5RuwraleUckTm8kWwURk",
+    "source_sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7",
+    "target_digest": "33e7e4fbca6d796f928382494be67c785484fe230b8194d965b37de157a961e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenny Barrese",
+      "Jennifer Elder",
+      "Pamela E. Harris",
+      "Anthony Simpson"
+    ],
+    "locator": "Enumerating flat Fubini rankings, Section 4.1, pp. 18–19, Table 2 and the final paragraph of the accepted manuscript. First posed in the 2025 preprint, Section 4.1, p. 14.",
+    "path": "README.md",
+    "prior_credit": "The fixed Trureturing dossier attributes the complete enumeration to the unsigned manuscript Run polynomials of strictly flattened Fubini rankings posted under the GitHub account xieboyan1 on 26 November 2026. Its finite-alphabet product and binomial inversion provide the coefficient formula. The dossier reproduces the written derivation and describes partial Lean developments.",
+    "revision": "211758bd76efdf2a6ca0502e12e8ba068dcda7e0",
+    "sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7"
+  },
+  "source_digest": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7",
+  "sources": {
+    "README.md": {
+      "sha256": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef strictFubiniIsRanking {n : ℕ} (ranking : Fin n → Fin n) : Prop :=\n  ∀ i : Fin n,\n    (ranking i).val = (Finset.univ.filter fun p : Fin n => ranking p < ranking i).card\n\ndef strictFubiniIsRunLeader {n : ℕ} (ranking : Fin n → Fin n) (i : Fin n) : Prop :=\n  ∀ p : Fin n, p.val + 1 = i.val → ranking i ≤ ranking p\n\nnoncomputable def strictFubiniRunCount (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun ranking : Fin n → Fin n =>\n    strictFubiniIsRanking ranking ∧\n    (∀ i j : Fin n, i < j →\n      strictFubiniIsRunLeader ranking i → strictFubiniIsRunLeader ranking j →\n      ranking i < ranking j) ∧\n    (Finset.univ.filter (strictFubiniIsRunLeader ranking)).card = k).card\n\nnoncomputable def strictFubiniRankPoly (j : ℕ) : Polynomial (Polynomial ℤ) :=\n  Finset.prod (Finset.range j) (fun i =>\n    1 + Polynomial.X *\n      (1 + Polynomial.C (Polynomial.X : Polynomial ℤ) *\n        ((1 + Polynomial.X) ^ (i + 1) - 1)))\n\nnoncomputable def strictFubiniRunFormula (n k : ℕ) : ℤ :=\n  Finset.sum (Finset.range n) (fun r =>\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (-1 : ℤ) ^ (r - j) * (Nat.choose r j : ℤ) *\n        ((strictFubiniRankPoly j).coeff (n - 1)).coeff (k - 1)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    (strictFubiniRunCount n k : ℤ) = strictFubiniRunFormula n k\n",
+    "state": "preparing",
+    "target_digest": "33e7e4fbca6d796f928382494be67c785484fe230b8194d965b37de157a961e2"
+  },
+  "target_id": "proposition"
+}
