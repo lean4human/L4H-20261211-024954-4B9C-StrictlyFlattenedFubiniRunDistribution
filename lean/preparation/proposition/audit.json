@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a minimum rank the strict lower set is empty, so its zero-based value is zero. A tied competitor has the same lower set as the others in its group.",
+      "clause": "competition-ranking",
+      "conclusion": "The predicate selects exactly the valid competition rankings before the run and flattening filters count them.",
+      "definitions": "Adding one to the zero-based value recovers the paper’s competition rank. A group tied at one rank consumes as many places as the size of that group.",
+      "dependencies": "The correspondence uses the cardinality of a filtered finite set and the order on the zero-based finite type from Mathlib.",
+      "hypotheses": "The competitors and their ranks both range over the same finite length. Repeated values are allowed in the ranking function.",
+      "nonvacuity": "Assigning each competitor its position as rank gives a valid identity ranking at every positive length.",
+      "quantifiers": "The equality is imposed at every indexed competitor. The filtered set ranges over all indexed competitors with strictly better numerical ranks.",
+      "scope_and_credit": "The competition ranking convention comes from Section 1 of Barrese, Elder, Harris, and Simpson. The fixed dossier describes its conversion to packed words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position passes the predecessor implication vacuously. A tie or a strict descent starts a later run. A strict ascent continues the current run.",
+      "clause": "strict-run-boundary",
+      "conclusion": "The predicate picks out all and only the left endpoints of the maximal contiguous strictly increasing blocks in the paper.",
+      "definitions": "A maximal strict ascent ends immediately before an equal or smaller entry. The Lean comparison places the current rank on the weakly smaller side.",
+      "dependencies": "The relation on predecessor positions is tested on their natural number values. Weak comparison on ranks includes equal labels.",
+      "hypotheses": "The run leader predicate uses position order and the order of ranks. It applies to the first position as well as to positions following an actual comparison.",
+      "nonvacuity": "The valid ranking with entries one, two, two has leaders at the first and third positions and demonstrates the tie case.",
+      "quantifiers": "For every position, the test applies to any predecessor whose finite index is exactly one less. Every positive position has a unique such predecessor.",
+      "scope_and_credit": "Section 2 on page 5 distinguishes strict runs and weak runs. This clause applies the strict ascent definition used in Section 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton ranking has one leader. A pair of equal leader ranks violates strict flattening. An impossible run count leaves an empty filter.",
+      "clause": "strict-flattening-count",
+      "conclusion": "The cardinality of the remaining ranking functions is the run distribution counted in the paper’s Table 2.",
+      "definitions": "Strict flattening uses a strict inequality on the two leader ranks. The number of leaders equals the number of runs because each maximal block starts once.",
+      "dependencies": "The count combines the two frozen predicates with finite function enumeration, filtering, and natural cardinalities.",
+      "hypotheses": "A candidate must satisfy the competition ranking predicate, and the cardinality of its leader set must equal the specified run count exactly.",
+      "nonvacuity": "The singleton and the increasing ranking contribute to the one-run column. The ranking one, two, two contributes to the two-run column at length three.",
+      "quantifiers": "The count filters every candidate ranking function. Each earlier and later pair of positions is tested whenever both are run leaders.",
+      "scope_and_credit": "Table 2 and Section 4.1 ask for this strict ascent distribution. The separately posed odd maximal-run conjecture singles out particular cells and its own formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the product has no factors and equals the multiplicative unit. At index one the single factor is one plus the outer variable plus its square times the inner variable.",
+      "clause": "finite-alphabet-product",
+      "conclusion": "Every factor of the displayed polynomial appears exactly once in the Lean product with the exponent shifted by the zero-based range.",
+      "definitions": "The outer indeterminate marks length and the embedded inner indeterminate marks runs. The displayed factor and its integer subtraction appear in the two polynomial layers.",
+      "dependencies": "Mathlib supplies finite products, the outer polynomial indeterminate, and the constant embedding of the inner indeterminate over the integers.",
+      "hypotheses": "The first letter and its first run are fixed in the manuscript’s alphabet count. The finite polynomial permits unused later letters before inversion.",
+      "nonvacuity": "The constant term of each factor is one, reflecting the choice to omit the corresponding later terminal.",
+      "quantifiers": "The product is defined for every nonnegative integer index. Lean lists indices from zero up to one less than that index and raises the outer variable factor to the index plus one.",
+      "scope_and_credit": "The unsigned manuscript posted by xieboyan1 provides the finite-alphabet product. The fixed Trureturing dossier records the same product in its earlier block product subsection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one only the zero outer and inner indices occur. The constant polynomial gives one at one run and zero for all larger run counts.",
+      "clause": "full-distribution-equality",
+      "conclusion": "The natural ranking count is cast to an integer and equated to the coefficient computed by the alternating binomial sum. The equality is in the direction requested by the full enumeration.",
+      "definitions": "The outer index counts occupied ranks beyond the first. The inner index parametrizes the finite-alphabet polynomials in the support inversion.",
+      "dependencies": "The Lean sum uses integer signs and integer casts of natural binomial coefficients. Distributivity of coefficient extraction puts the extracted coefficient inside the finite sums.",
+      "hypotheses": "Both positivity hypotheses appear in the target, so the one-subtracted exponents have their intended values. Each inner index is at most the outer index, so the sign exponent is also exact.",
+      "nonvacuity": "The length-one count and the length-three two-run value from Table 2 exhibit concrete entries covered by the universal identity.",
+      "quantifiers": "The equality covers every positive length and positive run count. The outer sum runs from zero to one less than the length and the inner sum includes both endpoints from zero to the outer index.",
+      "scope_and_credit": "The journal poses general enumeration for all positive lengths and run counts. The later unsigned manuscript supplies this full identity by summing its support refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes impossible positive run counts. The finite cardinality then vanishes and the identity requires the corresponding coefficient sum to vanish as well.",
+      "clause": "domain-and-coefficient-order",
+      "conclusion": "The order of coefficient extraction is length first and runs second, matching the displayed monomial and the explicit inner and outer polynomial types.",
+      "definitions": "The coefficient of the specified outer degree is an integer polynomial in the run variable. Taking its specified inner coefficient yields the integer in the equation.",
+      "dependencies": "The zero-based finite indices encode the earlier definitions. Integer coefficients are necessary for the alternating inversion and its cancellations.",
+      "hypotheses": "Only positive lengths and run counts are asserted. The frozen product, signs, coefficients and sum are interpreted over the two polynomial layers over the integers.",
+      "nonvacuity": "For positive input values the two degree expressions are defined as ordinary nonnegative degrees, including degree zero at the first length or first run.",
+      "quantifiers": "Both natural inputs are unrestricted before the two lower-bound implications. The first degree belongs to length and the second belongs to the requested run count.",
+      "scope_and_credit": "The paper fixes the positive domain. The indexing, ring and coefficient representation implement the later formula for the same full distribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b01116be397cd96ef4834c59209312856f3f77493f7098387fda29fa12b113d",
+  "repository": "lean4human/L4H-20261211-024954-4B9C-StrictlyFlattenedFubiniRunDistribution",
+  "reviewer_operation": "site-review-K8LSVnurxMdkGE03Iiu5v6p5RuwraleUckTm8kWwURk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 4.1 of the accepted manuscript explicitly asks for formulas for the entire strict run distribution at all positive lengths and run counts. Sections 1 and 2 fix the competition ranking convention, strict ascent blocks and strict increase of their leaders. The six clauses account for those definitions, the exact cardinality, the positive domain, the finite product and the integer coefficient identity. The later manuscript posted by xieboyan1 supplies the particular product and binomial inversion used to answer that general question. The paper states the odd maximal-run conjecture as a separate question in the same section. The frozen equality targets the full distribution that the authors asked to enumerate.",
+  "source_digest": "324c0decc39e7370a72bae7224d0fade2c98de9d394b51621b4d43ec3a7297f7",
+  "target_id": "proposition"
+}
